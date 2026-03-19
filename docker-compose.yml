@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  shepherd:
+    image: containrrr/shepherd:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - SLEEP_TIME=5m
+      # This is the magic line. Shepherd will ONLY look at services with this label.
+      - FILTER_SERVICES=label=autoupdate=true
+    deploy:
+      placement:
+        constraints:
+          - node.role == manager
